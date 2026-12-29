@@ -1,0 +1,49 @@
+/* Lumen Alt+Tab: windows as glass cards in a 3D carousel. Only transform and opacity change per frame. */
+html, body { background: transparent; overflow: hidden; cursor: default; }
+body { --acc: 139, 124, 255; --acc2: 63, 224, 255; }
+
+.backdrop { position: fixed; inset: 0; overflow: hidden; opacity: 0; transition: opacity .3s ease-out; background: rgba(7, 9, 22, .5); }
+.on .backdrop { opacity: 1; }
+.closing .backdrop { opacity: 0; transition: opacity .26s ease-in; }
+/* drawn once per opening: a tiny blurred screenshot with the tint and colour glow baked in, so no filter runs per frame */
+#shot { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .22s; }
+#shot.ready { opacity: 1; }
+
+.scene { position: fixed; inset: 0; perspective: 1700px; perspective-origin: 50% 42%; }
+.card {
+  position: absolute; left: 50%; top: 43%; border-radius: 18px; will-change: transform, opacity; backface-visibility: hidden;
+  background: linear-gradient(150deg, rgba(36, 42, 82, .94), rgba(14, 17, 40, .96));
+  box-shadow: 0 50px 90px -34px rgba(0, 0, 0, .85), 0 14px 34px -16px rgba(0, 0, 0, .6);
+}
+.card .pic, .card .rim, .card .glow, .card .shade { position: absolute; inset: 0; border-radius: inherit; }
+.card .pic { width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .22s ease-out; }
+.card .pic.ready { opacity: 1; }
+.card .shade { background: #060814; opacity: 0; will-change: opacity; }
+.card .rim { /* glass edge: light from above, reflection across the corner */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 1.5px 0 rgba(255, 255, 255, .5), inset 0 -12px 26px -16px rgba(var(--acc2), .55);
+  background: linear-gradient(128deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .03) 24%, transparent 42%, transparent 82%, rgba(255, 255, 255, .09));
+}
+.card .glow { inset: -3px; border-radius: 21px; opacity: 0; will-change: opacity; box-shadow: 0 0 0 2px rgba(var(--acc), .95), 0 0 54px 4px rgba(var(--acc), .5), 0 0 130px 12px rgba(var(--acc2), .26); }
+.big-ic { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px; display: grid; place-items: center; transition: opacity .2s; }
+.pic.ready ~ .big-ic { opacity: 0; }
+
+.ico { display: grid; place-items: center; }
+.ico img { width: 100%; height: 100%; object-fit: contain; }
+.ico b { width: 92%; height: 92%; border-radius: 28%; display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(140deg, rgb(var(--acc)), rgb(var(--acc2))); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55); }
+
+.foot { position: fixed; left: 0; right: 0; top: 76%; display: flex; flex-direction: column; align-items: center; gap: 22px; opacity: 0; transform: translateY(34px); transition: opacity .3s ease-out, transform .55s var(--ease); }
+.on .foot { opacity: 1; transform: none; }
+.closing .foot { opacity: 0; transform: translateY(26px); transition: opacity .16s ease-in, transform .22s ease-in; }
+.caption { position: relative; height: 54px; width: 70vw; }
+.cap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.cap .t { max-width: 100%; font: 700 23px/1.3 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 14px rgba(0, 0, 0, .6); }
+.cap .a { font-size: 13px; font-weight: 600; color: var(--muted); }
+.strip { position: relative; padding: 9px; border-radius: 24px; background: linear-gradient(155deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13), inset 0 1px 0 rgba(255, 255, 255, .34), 0 24px 54px -22px rgba(0, 0, 0, .8); }
+.icons { display: flex; position: relative; }
+.icons .ico { width: var(--cell); height: var(--cell); padding: calc(var(--cell) * .15); cursor: pointer; }
+.icons .ico b { font-size: calc(var(--cell) * .34); }
+.lens { position: absolute; left: 9px; top: 9px; width: var(--cell); height: var(--cell); border-radius: 16px; will-change: transform; background: linear-gradient(150deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 1px 0 rgba(255, 255, 255, .7), 0 0 26px rgba(var(--acc), .6); }
+
+.eco #shot { display: none; }
+.eco .backdrop { background: rgba(7, 9, 22, .82); }
+.still *, .still { transition: none !important; }

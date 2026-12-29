@@ -1,0 +1,92 @@
+{
+  "name": "lumen-desktop",
+  "productName": "Lumen",
+  "version": "1.6.1",
+  "description": "Lumen — liquid glass customization suite for your Windows desktop: taskbar, live wallpapers, custom cursors and a liquid glass media player.",
+  "main": "src/main/main.js",
+  "author": "Lumen Labs",
+  "license": "MIT",
+  "private": true,
+  "lumenUpdateFeed": "https://api.github.com/repos/v3exx1in/lumen-desktop/releases/latest",
+  "scripts": {
+    "start": "electron .",
+    "helper": "node scripts/build-helper.mjs",
+    "icons": "node scripts/gen-icons.mjs",
+    "test": "node test/e2e.mjs",
+    "pack:dir": "electron-builder --win dir -c.electronDist=node_modules/electron/dist -c.directories.output=dist-unpacked",
+    "dist": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/sora": "5.3.1",
+    "@fontsource-variable/unbounded": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "lucide-static": "1.94.0",
+    "playwright-core": "1.66.1"
+  },
+  "build": {
+    "appId": "com.lumenlabs.lumen",
+    "productName": "Lumen",
+    "copyright": "Copyright © 2026 Lumen Labs",
+    "asar": true,
+    "asarUnpack": [
+      "src/main/ps/**"
+    ],
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US",
+      "ru"
+    ],
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/NativeHelper.exe",
+        "to": "native/NativeHelper.exe"
+      },
+      {
+        "from": "build/tray.png",
+        "to": "native/tray.png"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "native/icon.png"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "${productName}-${version}-Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lumen",
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

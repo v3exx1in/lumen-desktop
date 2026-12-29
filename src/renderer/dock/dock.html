@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self';" />
+  <title>Lumen Dock</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="dock.css" />
+</head>
+<body class="dock-body">
+  <div id="dock" class="dock floating pos-bottom">
+    <div id="bar" class="bar">
+      <div class="bar-liquid"></div>
+      <div class="bar-sheen"></div>
+      <div class="bar-lens" id="lens"></div>
+      <div class="bar-edge"></div>
+
+      <div class="side left">
+        <button id="startBtn" class="start-btn" title="Пуск · Lumen" aria-label="Пуск">
+          <span class="start-orb">
+            <svg viewBox="0 0 32 32" class="logo-svg" aria-hidden="true">
+              <path d="M16 4c4.6 0 8.6 2.7 10.2 6.9-2.9-2.3-7.1-2.5-10.4-.4-3 1.9-4.8 5.3-4.6 8.9.1 2.2.9 4.2 2.2 5.8-4.9-.5-8.9-4.5-9.3-9.6C3.7 9.6 9.3 4 16 4z" fill="currentColor" opacity=".95"/>
+              <path d="M15 14.6c1.9-1.7 4.7-2 7-.9 2.2 1 3.8 3 4.4 5.3-1.4-1.2-3.3-1.7-5.2-1.3-2.2.5-4 2.1-4.8 4.2-.4 1.1-.6 2.3-.5 3.4-2.6-1.6-4.3-4.5-4.2-7.6.1-1.2.4-2.3 1-3.3.6-.1 1.5.1 2.3.2z" fill="currentColor" opacity=".8"/>
+            </svg>
+          </span>
+        </button>
+        <span class="sep"></span>
+        <div class="items" id="items"></div>
+        <button id="addBtn" class="add-btn" title="Все приложения" aria-label="Все приложения">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="side right">
+        <button id="mediaPill" class="media-pill off" title="Сейчас играет">
+          <span class="mp-art"><img id="mpArt" alt="" /><span class="mp-note"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span></span>
+          <span class="mp-text">
+            <span class="mp-title" id="mpTitle">Ничего не играет</span>
+            <span class="mp-artist" id="mpArtist">Открой плеер</span>
+          </span>
+          <span class="mp-eq" id="mpEq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="mp-controls">
+            <span class="mp-btn" id="mpPrev" role="button" title="Назад"><svg class="ic sm" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.2v14H6zM20 5.6v12.8a.8.8 0 0 1-1.24.67L9.2 12.67a.8.8 0 0 1 0-1.34l9.56-6.4A.8.8 0 0 1 20 5.6z"/></svg></span>
+            <span class="mp-btn mp-play" id="mpPlay" role="button" title="Плей/пауза"></span>
+            <span class="mp-btn" id="mpNext" role="button" title="Вперёд"><svg class="ic sm" viewBox="0 0 24 24" fill="currentColor"><path d="M15.8 5H18v14h-2.2zM4 5.6v12.8a.8.8 0 0 0 1.24.67l9.56-6.4a.8.8 0 0 0 0-1.34l-9.56-6.4A.8.8 0 0 0 4 5.6z"/></svg></span>
+          </span>
+        </button>
+
+        <div id="statsPill" class="stats-pill" title="Нагрузка процессора и памяти"><span class="ring" id="stCpu"><b>0</b></span><span class="ring" id="stRam"><b>0</b></span></div>
+
+        <button id="langBtn" class="lang-btn" title="Раскладка клавиатуры · клик — переключить"><span id="langText">EN</span></button>
+
+        <button id="clockBtn" class="clock" title="Часы">
+          <span class="clock-time" id="clockTime">--:--</span>
+          <span class="clock-date" id="clockDate"></span>
+        </button>
+
+        <button id="weatherBtn" class="round-btn" title="Снег и погода: включить / выключить">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 20-1.25-2.5L6 18M10 4 8.75 6.5 6 6M14 20l1.25-2.5L18 18M14 4l1.25 2.5L18 6M17 21l-3-6h-4M17 3l-3 6 1.5 3M2 12h6.5L10 9M20 10l-1.5 2 1.5 2M22 12h-6.5L14 15M4 10l1.5 2L4 14M7 21l3-6-1.5-3M7 3l3 6h4"/></svg>
+        </button>
+        <button id="desktopBtn" class="round-btn" title="Свернуть все окна">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="1.6"/><path d="M5.5 10.5h13M8 7h8"/></svg>
+        </button>
+        <button id="studioBtn" class="round-btn studio" title="Lumen Студия">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/glass-icons.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="dock.js"></script>
+</body>
+</html>

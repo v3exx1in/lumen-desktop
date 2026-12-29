@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file: blob:; media-src file:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self';" />
+  <title>Lumen Wallpaper</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="../shared/widgets.css" />
+  <style>
+    html, body { background: #05060f; overflow: hidden; width: 100%; height: 100%; }
+    #bg { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #img, #vid { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <img id="img" alt="" />
+  <video id="vid" muted loop playsinline></video>
+  <canvas id="weather" style="position:fixed;inset:0;width:100%;height:100%;display:none"></canvas>
+  <div id="widgets" style="position:fixed;inset:0"></div>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="../shared/widgets.js"></script>
+  <script src="../shared/scenes.js"></script>
+  <script src="../shared/weather.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self';" />
+  <title>Lumen Now Playing</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="nowplaying.css" />
+</head>
+<body class="np-body">
+  <div class="np-wrap">
+    <div class="np-card" id="card">
+      <div class="np-ambient" id="ambient"></div>
+      <div class="np-flow"><i class="f1"></i><i class="f2"></i></div>
+      <div class="np-streak"></div>
+      <div class="np-sheen"></div>
+
+      <header class="np-head">
+        <div class="np-label"><span class="np-dot" id="npDot"></span><span>Сейчас играет</span></div>
+        <div class="np-app" id="npApp"></div>
+        <button class="np-close" id="closeBtn" title="Закрыть"></button>
+      </header>
+
+      <div class="np-body-col">
+        <div class="np-art-wrap" id="artWrap">
+          <div class="np-disc" id="disc"><span class="np-disc-label"></span></div>
+          <div class="np-art-glow" id="artGlow"></div>
+          <div class="np-art" id="art">
+            <img id="artImg" alt="" draggable="false" />
+            <div class="np-art-empty" id="artEmpty"></div>
+          </div>
+          <div class="np-art-shine"></div>
+        </div>
+
+        <div class="np-meta">
+          <div class="np-title" id="title">Ничего не играет</div>
+          <div class="np-artist" id="artist">Включи музыку в любом плеере — Lumen подхватит трек</div>
+          <div class="np-album" id="album"></div>
+        </div>
+
+        <div class="np-progress">
+          <input type="range" class="range np-range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Перемотка" />
+          <div class="np-times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+        </div>
+
+        <div class="np-controls">
+          <button class="np-ctrl" id="prevBtn" title="Предыдущий трек"></button>
+          <button class="np-play" id="playBtn" title="Плей / Пауза"></button>
+          <button class="np-ctrl" id="nextBtn" title="Следующий трек"></button>
+        </div>
+
+        <div class="np-viz">
+          <canvas id="viz"></canvas>
+          <div class="np-viz-mode" id="vizMode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/ui.js"></script>
+  <script src="nowplaying.js"></script>
+</body>
+</html>

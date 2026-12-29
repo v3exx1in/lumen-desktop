@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self';" />
+  <title>Lumen Switcher</title>
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="switcher.css" />
+</head>
+<body>
+  <div class="backdrop"><canvas id="shot"></canvas></div>
+  <div class="scene" id="scene"></div>
+  <div class="foot" id="foot">
+    <div class="caption" id="caption"></div>
+    <div class="strip" id="strip"><div class="lens" id="lens"></div><div class="icons" id="icons"></div></div>
+  </div>
+  <script src="../shared/ui.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="switcher.js"></script>
+</body>
+</html>

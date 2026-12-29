@@ -1,0 +1,29 @@
+# Push a tag like v1.6.1: the installer is built from this code and published as a release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tag matches package.json
+        shell: bash
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - name: Electron binaries
+        shell: bash
+        run: test -f node_modules/electron/dist/electron.exe || node node_modules/electron/install.js
+      - run: node scripts/release.mjs
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/Lumen-*-Setup.exe dist/latest.json --title "Lumen ${GITHUB_REF_NAME#v}" --notes-file RELEASE_NOTES.md
